@@ -36,7 +36,10 @@ function main() {
   const augDir = path.join(ROOT_DIR, 'projects', 'aug-a1');
   const violinDir = path.join(ROOT_DIR, 'projects', 'violino-3d');
   const hondaDir = path.join(ROOT_DIR, 'projects', 'honda-ehev-explorer');
-  const testeThreejsDir = path.join(ROOT_DIR, 'projects', 'teste-threejs');
+  const supercarDir = path.join(ROOT_DIR, 'projects', 'supercarro-3d');
+  const cubeDir = path.join(ROOT_DIR, 'projects', 'cubo-magico-3d');
+  const tireDir = path.join(ROOT_DIR, 'projects', 'pneu-3d');
+  const animaticDir = path.join(ROOT_DIR, 'projects', 'animatic-lab');
 
   // 1. Hub
   ensureInstalled(hubDir);
@@ -66,10 +69,25 @@ function main() {
   run('npm run build', hondaDir);
   copyDir(path.join(hondaDir, 'dist'), path.join(DIST_DIR, 'projects', 'honda-ehev-explorer'));
 
-  // 6. Teste Three.js (Supercarro v1/v2, Cubo Mágico, Pneu 3D, Animatic Lab)
-  ensureInstalled(testeThreejsDir);
-  run('npm run build', testeThreejsDir);
-  copyDir(path.join(testeThreejsDir, 'dist'), path.join(DIST_DIR, 'projects', 'teste-threejs'));
+  // 6. Supercarro 3D (v1/v2)
+  ensureInstalled(supercarDir);
+  run('npm run build', supercarDir);
+  copyDir(path.join(supercarDir, 'dist'), path.join(DIST_DIR, 'projects', 'supercarro-3d'));
+
+  // 7. Cubo Mágico 3D
+  ensureInstalled(cubeDir);
+  run('npm run build', cubeDir);
+  copyDir(path.join(cubeDir, 'dist'), path.join(DIST_DIR, 'projects', 'cubo-magico-3d'));
+
+  // 8. Pneu 3D
+  ensureInstalled(tireDir);
+  run('npm run build', tireDir);
+  copyDir(path.join(tireDir, 'dist'), path.join(DIST_DIR, 'projects', 'pneu-3d'));
+
+  // 9. Animatic Lab
+  ensureInstalled(animaticDir);
+  run('npm run build', animaticDir);
+  copyDir(path.join(animaticDir, 'dist'), path.join(DIST_DIR, 'projects', 'animatic-lab'));
 
   console.log('\nBuild estático unificado concluído em ./dist');
 }

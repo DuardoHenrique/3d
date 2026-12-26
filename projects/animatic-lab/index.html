@@ -29,41 +29,6 @@
           </div>
         </div>
 
-        <nav class="nav-tabs" aria-label="Navegação de experimentos 3D">
-          <div class="nav-dropdown">
-            <button
-              id="supercar-menu-trigger"
-              type="button"
-              class="nav-tab nav-dropdown-trigger"
-              aria-haspopup="menu"
-              aria-expanded="false"
-              commandfor="supercar-version-menu"
-              command="toggle-popover"
-            >
-              🏎️ Supercarro <span class="nav-caret" aria-hidden="true">▾</span>
-            </button>
-            <div id="supercar-version-menu" popover="auto" class="nav-dropdown-popover">
-              <div
-                focusgroup="menu nomemory"
-                aria-labelledby="supercar-menu-trigger"
-                class="nav-dropdown-menu"
-              >
-                <a href="./index.html?version=1" class="nav-dropdown-item">
-                  <span class="dropdown-item-label">Versão 1</span>
-                  <span class="version-tag">Original</span>
-                </a>
-                <a href="./index.html?version=2" class="nav-dropdown-item">
-                  <span class="dropdown-item-label">Versão 2</span>
-                  <span class="version-tag version-tag-new">Nova</span>
-                </a>
-              </div>
-            </div>
-          </div>
-          <a href="./cube.html" class="nav-tab">🧊 Cubo Mágico</a>
-          <a href="./tire.html" class="nav-tab">🛞 Pneu 3D</a>
-          <a href="./animatic.html" class="nav-tab active">🎬 Animatic Vídeo</a>
-        </nav>
-
         <div class="header-actions">
           <div class="badge-status">
             <span class="pulse-dot"></span>
@@ -89,7 +54,22 @@
 
         <!-- Painel Lateral de Controle das Cenas -->
         <aside class="control-panel glass-card" aria-label="Controles do Animatic">
-        <h2 class="panel-title">Cenas do Vídeo (2:08 – 3:31)</h2>
+        <div class="panel-header">
+          <h2 class="panel-title">Cenas do Vídeo (2:08 – 3:31)</h2>
+          <button
+            id="btn-toggle-panel"
+            type="button"
+            class="panel-collapse-btn"
+            aria-expanded="true"
+            aria-controls="control-panel-body"
+            aria-label="Minimizar painel de configurações"
+            title="Minimizar / Expandir configurações"
+          >
+            <span class="panel-collapse-label">Minimizar</span>
+            <span class="panel-collapse-icon" aria-hidden="true">▾</span>
+          </button>
+        </div>
+        <div id="control-panel-body" class="control-panel-body">
 
         <div class="control-group embedded-only">
           <button id="btn-panel-estilo-modal" type="button" class="btn-primary" style="width: 100%;">
@@ -164,6 +144,7 @@
           <p id="export-status" class="shortcut-tip" style="margin-top: 8px;">
             Exporta os 240 quadros (24 fps) e gera o MP4 via FFmpeg local.
           </p>
+        </div>
         </div>
         </aside>
       </div>

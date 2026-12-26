@@ -74,9 +74,6 @@
               </div>
             </div>
           </div>
-          <a href="./cube.html" class="nav-tab">🧊 Cubo Mágico</a>
-          <a href="./tire.html" class="nav-tab">🛞 Pneu 3D</a>
-          <a href="./animatic.html" class="nav-tab">🎬 Animatic Vídeo</a>
         </nav>
 
         <div class="header-actions">
@@ -99,16 +96,31 @@
 
       <!-- Painel de Controles Flutuante Direita -->
       <aside class="control-panel glass-card">
-        <h3 class="panel-title">Personalização & Interação</h3>
+        <div class="panel-header">
+          <h3 class="panel-title">Personalização & Interação</h3>
+          <button
+            id="btn-toggle-panel"
+            type="button"
+            class="panel-collapse-btn"
+            aria-expanded="true"
+            aria-controls="control-panel-body"
+            aria-label="Minimizar painel de configurações"
+            title="Minimizar / Expandir configurações"
+          >
+            <span class="panel-collapse-label">Minimizar</span>
+            <span class="panel-collapse-icon" aria-hidden="true">▾</span>
+          </button>
+        </div>
+        <div id="control-panel-body" class="control-panel-body">
 
         <!-- Controles exibidos no modo embutido (navbar única do Hub) -->
         <div class="control-group embedded-only">
           <label>Versão do Modelo</label>
           <div class="version-switch-row">
-            <button type="button" class="preset-btn panel-version-btn" data-panel-version="1">
+            <button type="button" class="preset-btn panel-version-btn active" data-panel-version="1">
               Versão 1
             </button>
-            <button type="button" class="preset-btn panel-version-btn active" data-panel-version="2">
+            <button type="button" class="preset-btn panel-version-btn" data-panel-version="2">
               Versão 2
             </button>
           </div>
@@ -180,6 +192,7 @@
           <button id="btn-auto-rotate" class="btn-secondary">
             🔄 Rotação Automática (Cinematic): <span>OFF</span>
           </button>
+        </div>
         </div>
       </aside>
 

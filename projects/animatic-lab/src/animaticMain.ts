@@ -6,9 +6,9 @@ import {
   createAnimaticScene
 } from './animaticScenes';
 import { Software3DRenderer } from './software3dFallback';
-import { initSupercarNavDropdown } from './navDropdown';
+import { initCollapsiblePanel } from './panelToggle';
 
-initSupercarNavDropdown();
+initCollapsiblePanel();
 
 if (new URLSearchParams(window.location.search).get('embed') === '1') {
   document.body.classList.add('is-embedded', 'is-embedded-subpage');

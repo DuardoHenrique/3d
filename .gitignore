@@ -4,3 +4,9 @@ dist/
 out/
 *.log
 .DS_Store
+
+# Separacao local: guias de agentes, skills e projetos fora do site/deploy
+**/GEMINI.md
+.agents/
+local/
+__pycache__/

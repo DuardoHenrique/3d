@@ -1,9 +1,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { createTireModel } from './tireModel';
-import { initSupercarNavDropdown } from './navDropdown';
+import { initCollapsiblePanel } from './panelToggle';
 
-initSupercarNavDropdown();
+initCollapsiblePanel();
 
 if (new URLSearchParams(window.location.search).get('embed') === '1') {
   document.body.classList.add('is-embedded', 'is-embedded-subpage');

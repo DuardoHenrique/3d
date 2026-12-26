@@ -96,7 +96,7 @@ const initialVersionParam = new URLSearchParams(window.location.search).get('ver
 let supercarVersion: string =
   supercarVersions.some((v) => v.id === initialVersionParam)
     ? initialVersionParam!
-    : supercarProjectConfig?.defaultVersion || supercarVersions[supercarVersions.length - 1]?.id || '2';
+    : supercarProjectConfig?.defaultVersion || '1';
 
 function syncHubVersionUI(version: string) {
   supercarVersion = version;

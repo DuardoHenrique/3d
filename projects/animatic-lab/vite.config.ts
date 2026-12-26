@@ -8,7 +8,7 @@ const execFileAsync = promisify(execFile);
 
 /**
  * Middleware local de desenvolvimento para salvar quadros/%04d.jpg e renderizar
- * primeiro-teste.mp4 via FFmpeg exatamente como demonstrado no vídeo.
+ * primeiro-teste.mp4 via FFmpeg.
  */
 function animaticFfmpegPlugin(): Plugin {
   const outputDir = resolve(__dirname, 'public/output');
@@ -104,19 +104,9 @@ function animaticFfmpegPlugin(): Plugin {
 export default defineConfig({
   base: './',
   server: {
-    port: 5177,
+    port: 5180,
     strictPort: true,
     host: true
   },
-  plugins: [animaticFfmpegPlugin()],
-  build: {
-    rollupOptions: {
-      input: {
-        main: resolve(__dirname, 'index.html'),
-        cube: resolve(__dirname, 'cube.html'),
-        tire: resolve(__dirname, 'tire.html'),
-        animatic: resolve(__dirname, 'animatic.html')
-      }
-    }
-  }
+  plugins: [animaticFfmpegPlugin()]
 });

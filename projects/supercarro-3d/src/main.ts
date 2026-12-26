@@ -5,6 +5,9 @@ import { createSupercarModel, type CarModel } from './carModel';
 import { createSupercarModelV2 } from './carModelV2';
 import { setupStudioEnvironment } from './environment';
 import { initSupercarNavDropdown } from './navDropdown';
+import { initCollapsiblePanel } from './panelToggle';
+
+initCollapsiblePanel();
 
 // Parâmetros de URL (?version=1|2, ?clean=1, ?embed=1, ?cam=ref|front|side|rear|top)
 const urlParams = new URLSearchParams(window.location.search);
