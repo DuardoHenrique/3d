@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>img2threejs - Supercar 3D Reconstruction</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Canvas 3D Three.js -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div class="hud-container">
+      <!-- Header Bar -->
+      <header class="hud-header">
+        <div class="brand">
+          <div class="logo-icon">⚡</div>
+          <div class="brand-text">
+            <h1>img2threejs <span>3D</span></h1>
+            <p>Reconstrução Procedural de Veículo Esportivo</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Navegação de modelos 3D">
+          <div class="nav-dropdown">
+            <button
+              id="supercar-menu-trigger"
+              type="button"
+              class="nav-tab nav-dropdown-trigger active"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              commandfor="supercar-version-menu"
+              command="toggle-popover"
+            >
+              🏎️ Supercarro <span id="supercar-version-pill" class="nav-version-pill">v1</span>
+              <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="supercar-version-menu" popover="auto" class="nav-dropdown-popover">
+              <div
+                focusgroup="menu nomemory"
+                aria-labelledby="supercar-menu-trigger"
+                class="nav-dropdown-menu"
+              >
+                <button
+                  type="button"
+                  class="nav-dropdown-item"
+                  role="menuitemradio"
+                  aria-checked="true"
+                  data-version="1"
+                >
+                  <span class="dropdown-item-label">Versão 1</span>
+                  <span class="version-tag">Original</span>
+                </button>
+                <button
+                  type="button"
+                  class="nav-dropdown-item"
+                  role="menuitemradio"
+                  aria-checked="false"
+                  data-version="2"
+                >
+                  <span class="dropdown-item-label">Versão 2</span>
+                  <span class="version-tag version-tag-new">Nova</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <a href="./cube.html" class="nav-tab">🧊 Cubo Mágico</a>
+          <a href="./tire.html" class="nav-tab">🛞 Pneu 3D</a>
+          <a href="./animatic.html" class="nav-tab">🎬 Animatic Vídeo</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="badge-status">
+            <span class="pulse-dot"></span> Three.js Live Render
+          </div>
+          <button
+            id="btn-fullscreen"
+            type="button"
+            class="btn-secondary-header"
+            aria-label="Entrar em tela cheia sem interface"
+          >
+            ⛶ Tela Cheia
+          </button>
+          <button id="btn-compare" type="button" class="btn-primary">
+            📷 Comparar com Foto
+          </button>
+        </div>
+      </header>
+
+      <!-- Painel de Controles Flutuante Direita -->
+      <aside class="control-panel glass-card">
+        <h3 class="panel-title">Personalização & Interação</h3>
+
+        <!-- Controles exibidos no modo embutido (navbar única do Hub) -->
+        <div class="control-group embedded-only">
+          <label>Versão do Modelo</label>
+          <div class="version-switch-row">
+            <button type="button" class="preset-btn panel-version-btn" data-panel-version="1">
+              Versão 1
+            </button>
+            <button type="button" class="preset-btn panel-version-btn active" data-panel-version="2">
+              Versão 2
+            </button>
+          </div>
+          <div class="embedded-actions-row">
+            <button id="btn-panel-fullscreen" type="button" class="btn-secondary">
+              ⛶ Tela Cheia
+            </button>
+            <button id="btn-panel-compare" type="button" class="btn-primary">
+              📷 Comparar
+            </button>
+          </div>
+        </div>
+
+        <!-- Cores da Pintura -->
+        <div class="control-group">
+          <label>Cor da Pintura Metálica</label>
+          <div class="color-picker-grid">
+            <button class="color-btn active" data-color="0xd90928" style="background: #d90928;" title="Vermelho Cereja (Original)"></button>
+            <button class="color-btn" data-color="0x00f0ff" style="background: #00f0ff;" title="Ciano Cyberpunk"></button>
+            <button class="color-btn" data-color="0xffbe0b" style="background: #ffbe0b;" title="Amarelo Solar"></button>
+            <button class="color-btn" data-color="0x111318" style="background: #111318;" title="Preto Midnight"></button>
+            <button class="color-btn" data-color="0xf8f9fa" style="background: #e6e8ec;" title="Branco Pérola"></button>
+            <button class="color-btn" data-color="0x38b000" style="background: #38b000;" title="Verde Esportivo"></button>
+          </div>
+        </div>
+
+        <!-- Alternadores de Luzes e Animações -->
+        <div class="control-group">
+          <label>Luzes & Animação</label>
+          <div class="toggle-grid">
+            <button id="btn-toggle-headlights" class="toggle-btn active">
+              💡 Faróis LED: <span>ON</span>
+            </button>
+            <button id="btn-toggle-underglow" class="toggle-btn">
+              ✨ Neon Underglow: <span>OFF</span>
+            </button>
+            <button id="btn-toggle-doors" class="toggle-btn">
+              🚪 Portas Asas: <span>FECHADAS</span>
+            </button>
+            <button id="btn-toggle-wheels" class="toggle-btn">
+              🏎️ Girar Rodas: <span>OFF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Presets de Iluminação do Estúdio -->
+        <div class="control-group">
+          <label>Ambiente de Estúdio</label>
+          <div class="preset-buttons">
+            <button class="preset-btn active" data-preset="darkStudio">Estúdio Escuro</button>
+            <button class="preset-btn" data-preset="cyberpunk">Cyberpunk Neon</button>
+            <button class="preset-btn" data-preset="sunlight">Luz Solar</button>
+          </div>
+        </div>
+
+        <!-- Presets de Câmera -->
+        <div class="control-group">
+          <label>Ângulo de Câmera</label>
+          <div class="camera-grid">
+            <button class="cam-btn active" data-cam="original">Visão 3/4 (Foto)</button>
+            <button class="cam-btn" data-cam="side">Perfil Lateral</button>
+            <button class="cam-btn" data-cam="rear">Asa Traseira</button>
+            <button class="cam-btn" data-cam="wheel">Rodas & Freios</button>
+          </div>
+        </div>
+
+        <!-- Auto-Rotate -->
+        <div class="control-group">
+          <button id="btn-auto-rotate" class="btn-secondary">
+            🔄 Rotação Automática (Cinematic): <span>OFF</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Gaveta de Comparação Lado a Lado (Modal Reference Inspector) -->
+      <div id="comparison-drawer" class="comparison-drawer hidden">
+        <div class="drawer-header">
+          <h2>Comparação: Referência 2D vs Render 3D</h2>
+          <button id="btn-close-drawer" class="btn-close">&times;</button>
+        </div>
+        <div class="drawer-body">
+          <div class="ref-card">
+            <h3>Imagem de Referência (Nano Banana)</h3>
+            <img src="./reference.png" alt="Foto Original de Referência" class="ref-image" />
+          </div>
+          <div class="ref-info">
+            <h3>Fidelidade da Reconstrução 3D</h3>
+            <ul>
+              <li>✅ <b>Forma e Proporção</b>: Frente rebaixada, teto curvo e traseira alargada.</li>
+              <li>✅ <b>Pintura Verniz</b>: Pintura metálica vermelha com reflexos de estúdio.</li>
+              <li>✅ <b>Aerofólio GT</b>: Asa traseira em fibra de carbono sobre hastes verticais.</li>
+              <li>✅ <b>Rodas & Freios</b>: Rodas 10 raios com pinça de freio vermelha visível.</li>
+              <li>✅ <b>Iluminação LED</b>: Faróis afiados com emissão de luz real.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Botão flutuante para sair do modo Tela Cheia -->
+    <button
+      id="btn-exit-fullscreen"
+      type="button"
+      class="btn-exit-fullscreen hidden"
+      aria-label="Voltar à tela original"
+    >
+      ↩ Voltar à tela original
+    </button>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

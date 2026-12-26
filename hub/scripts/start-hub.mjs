@@ -104,11 +104,18 @@ async function main() {
     (p) => p.enabled !== false && p.dev && p.dev.command && p.dev.cwd && p.dev.port
   );
 
+  const startedPorts = new Set();
+
   for (const project of enabledProjects) {
     const port = Number(project.dev.port);
+    if (startedPorts.has(port)) {
+      console.log(`[${project.id}] compartilhando servidor já agendado na porta ${port}.`);
+      continue;
+    }
     const alreadyRunning = await isPortOpen(port);
     if (alreadyRunning) {
       console.log(`[${project.id}] já ativo na porta ${port} (reutilizando).`);
+      startedPorts.add(port);
       continue;
     }
 
@@ -120,6 +127,7 @@ async function main() {
 
     console.log(`[${project.id}] iniciando na porta ${port}...`);
     startProcess(project.id, project.dev.command, cwd);
+    startedPorts.add(port);
   }
 
   for (const project of enabledProjects) {

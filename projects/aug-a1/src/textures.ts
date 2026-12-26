@@ -76,7 +76,7 @@ function buildPeriodicFbmField(
   size: number,
   seed: number,
   octaves: Array<{ freq: number; amp: number }>,
-  workGridSize = 256,
+  workGridSize = 128,
 ): Float32Array {
   const grid = new Float32Array(workGridSize * workGridSize);
   let totalAmp = 0;
@@ -273,7 +273,7 @@ function createCanvasFromRGBAPixels(
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = colorSpace;
-  tex.anisotropy = 8;
+  tex.anisotropy = 4;
   tex.wrapS = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
   tex.wrapT = repeat ? THREE.RepeatWrapping : THREE.ClampToEdgeWrapping;
   tex.generateMipmaps = true;
@@ -379,7 +379,7 @@ function generatePolymerODSet(size = 2048): AugPbrTextureSet {
   ]);
 
   // 128x128 cell pebbles across 0.085m -> ~0.65mm injection-molded pebble scale
-  const pebble = buildPeriodicCellGrain(size, 128, 505);
+  const pebble = buildPeriodicCellGrain(size, Math.max(32, Math.round(size / 12)), 505);
   const scratchShort = drawScratchesMask(size, 606, 150, 0.75, 1.6, 0.02, 0.12);
   const scratchLong = drawScratchesMask(size, 656, 70, 0.85, 1.8, 0.10, 0.34, 0.12);
   const scratchHeight = drawScratchesMask(size, 707, 130, 0.85, 1.8, 0.02, 0.15);
@@ -703,7 +703,7 @@ function generateMagTranslucentSet(size = 1024): AugPbrTextureSet {
     { freq: 6, amp: 0.55 },
     { freq: 20, amp: 0.45 },
   ]);
-  const grain = buildPeriodicCellGrain(size, 96, 4303);
+  const grain = buildPeriodicCellGrain(size, Math.max(24, Math.round(size / 10)), 4303);
   const insertionScuffs = drawScratchesMask(size, 4404, 70, 0.8, 1.8, 0.04, 0.18, Math.PI * 0.48);
 
   const count = size * size;
@@ -766,7 +766,7 @@ function generateMagFloorplateSet(size = 1024): AugPbrTextureSet {
     { freq: 6, amp: 0.5 },
     { freq: 20, amp: 0.5 },
   ]);
-  const grain = buildPeriodicCellGrain(size, 96, 5303);
+  const grain = buildPeriodicCellGrain(size, Math.max(24, Math.round(size / 10)), 5303);
   const scuffs = drawScratchesMask(size, 5404, 75, 1.0, 2.2, 0.03, 0.14);
 
   const count = size * size;
@@ -820,7 +820,7 @@ function generateRubberButtpadSet(size = 1024): AugPbrTextureSet {
     { freq: 8, amp: 0.55 },
     { freq: 24, amp: 0.45 },
   ]);
-  const antiSlipDots = buildPeriodicCellGrain(size, 110, 6303);
+  const antiSlipDots = buildPeriodicCellGrain(size, Math.max(28, Math.round(size / 9)), 6303);
   const scuffs = drawScratchesMask(size, 6404, 50, 1.2, 2.8, 0.02, 0.10);
 
   const count = size * size;
@@ -1231,15 +1231,15 @@ reflectedLight.indirectSpecular *= mix(1.0, augGeoAO, 0.85);
 
 export function createAugPbrMaterialLibrary(): AugTextureLibrary {
   const sets: Record<string, AugPbrTextureSet> = {
-    polymer_od: generatePolymerODSet(2048),
-    receiver_anodized: generateReceiverAnodizedSet(2048),
-    optic_worn_metal: generateOpticWornMetalSet(2048),
-    barrel_parkerized: generateBarrelParkerizedSet(2048),
-    mag_translucent: generateMagTranslucentSet(1024),
-    mag_floorplate: generateMagFloorplateSet(1024),
-    rubber_buttpad: generateRubberButtpadSet(1024),
-    optic_glass: generateOpticGlassSet(512),
-    mag_internals: generateMagInternalsSet(1024),
+    polymer_od: generatePolymerODSet(512),
+    receiver_anodized: generateReceiverAnodizedSet(512),
+    optic_worn_metal: generateOpticWornMetalSet(512),
+    barrel_parkerized: generateBarrelParkerizedSet(512),
+    mag_translucent: generateMagTranslucentSet(256),
+    mag_floorplate: generateMagFloorplateSet(256),
+    rubber_buttpad: generateRubberButtpadSet(256),
+    optic_glass: generateOpticGlassSet(256),
+    mag_internals: generateMagInternalsSet(256),
   };
 
   const textures: THREE.Texture[] = [];

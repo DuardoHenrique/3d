@@ -60,6 +60,56 @@
         "command": "npm run dev -- --port 5176 --strictPort",
         "port": 5176
       }
+    },
+    {
+      "id": "supercarro-3d",
+      "name": "Supercarro 3D",
+      "badge": "Three.js · v1/v2",
+      "description": "Reconstrução procedural de supercarro esportivo com versões v1 e v2, rotação 360° livre e tela cheia",
+      "accent": "#D90928",
+      "url": "http://localhost:5177/index.html?version=2&embed=1",
+      "prodUrl": "/projects/teste-threejs/index.html?version=2&embed=1",
+      "defaultVersion": "2",
+      "versions": [
+        { "id": "1", "label": "Versão 1", "tag": "Original" },
+        { "id": "2", "label": "Versão 2", "tag": "Nova" }
+      ],
+      "enabled": true,
+      "dev": {
+        "cwd": "../projects/teste-threejs",
+        "command": "npm run dev -- --port 5177 --strictPort",
+        "port": 5177
+      }
+    },
+    {
+      "id": "cubo-magico-3d",
+      "name": "Cubo Mágico 3D",
+      "badge": "Three.js",
+      "description": "Cubo mágico 3×3×3 interativo com rotação por camada, atalhos de teclado e embaralhamento",
+      "accent": "#00F0FF",
+      "url": "http://localhost:5177/cube.html?embed=1",
+      "prodUrl": "/projects/teste-threejs/cube.html?embed=1",
+      "enabled": true
+    },
+    {
+      "id": "pneu-3d",
+      "name": "Pneu 3D",
+      "badge": "Three.js",
+      "description": "Pneu off-road Road Warrior A/T procedural com roda forjada e rotação 360°",
+      "accent": "#F59E0B",
+      "url": "http://localhost:5177/tire.html?embed=1",
+      "prodUrl": "/projects/teste-threejs/tire.html?embed=1",
+      "enabled": true
+    },
+    {
+      "id": "animatic-lab",
+      "name": "Animatic Lab",
+      "badge": "Three.js · 24fps",
+      "description": "Pré-visualização cinematográfica determinística (24 fps) com timeline, régua de calibragem e exportação WebM",
+      "accent": "#A78BFA",
+      "url": "http://localhost:5177/animatic.html?embed=1",
+      "prodUrl": "/projects/teste-threejs/animatic.html?embed=1",
+      "enabled": true
     }
   ]
 }

@@ -137,7 +137,7 @@ export function setupAugScene(container: HTMLElement): AugSceneContext {
   const keyLight = new THREE.DirectionalLight(0xfff6e8, 1.45);
   keyLight.position.set(1.6, 3.0, 3.5);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.mapSize.set(1024, 1024);
   keyLight.shadow.bias = -0.0003;
   keyLight.shadow.normalBias = 0.006;
   keyLight.shadow.camera.near = 0.2;

@@ -36,6 +36,7 @@ function main() {
   const augDir = path.join(ROOT_DIR, 'projects', 'aug-a1');
   const violinDir = path.join(ROOT_DIR, 'projects', 'violino-3d');
   const hondaDir = path.join(ROOT_DIR, 'projects', 'honda-ehev-explorer');
+  const testeThreejsDir = path.join(ROOT_DIR, 'projects', 'teste-threejs');
 
   // 1. Hub
   ensureInstalled(hubDir);
@@ -64,6 +65,11 @@ function main() {
   ensureInstalled(hondaDir);
   run('npm run build', hondaDir);
   copyDir(path.join(hondaDir, 'dist'), path.join(DIST_DIR, 'projects', 'honda-ehev-explorer'));
+
+  // 6. Teste Three.js (Supercarro v1/v2, Cubo Mágico, Pneu 3D, Animatic Lab)
+  ensureInstalled(testeThreejsDir);
+  run('npm run build', testeThreejsDir);
+  copyDir(path.join(testeThreejsDir, 'dist'), path.join(DIST_DIR, 'projects', 'teste-threejs'));
 
   console.log('\nBuild estático unificado concluído em ./dist');
 }

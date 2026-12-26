@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>img2threejs - Pneu Road Warrior A/T 3D Interativo 360°</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Canvas 3D Three.js -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div class="hud-container">
+      <!-- Header Bar -->
+      <header class="hud-header">
+        <div class="brand">
+          <div class="logo-icon">🛞</div>
+          <div class="brand-text">
+            <h1>img2threejs <span>Road Warrior A/T</span></h1>
+            <p>Reconstrução 3D Procedural: Pneu Off-Road & Roda Forjada</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Navegação de modelos 3D">
+          <div class="nav-dropdown">
+            <button
+              id="supercar-menu-trigger"
+              type="button"
+              class="nav-tab nav-dropdown-trigger"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              commandfor="supercar-version-menu"
+              command="toggle-popover"
+            >
+              🏎️ Supercarro <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="supercar-version-menu" popover="auto" class="nav-dropdown-popover">
+              <div
+                focusgroup="menu nomemory"
+                aria-labelledby="supercar-menu-trigger"
+                class="nav-dropdown-menu"
+              >
+                <a href="./index.html?version=1" class="nav-dropdown-item">
+                  <span class="dropdown-item-label">Versão 1</span>
+                  <span class="version-tag">Original</span>
+                </a>
+                <a href="./index.html?version=2" class="nav-dropdown-item">
+                  <span class="dropdown-item-label">Versão 2</span>
+                  <span class="version-tag version-tag-new">Nova</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="./cube.html" class="nav-tab">🧊 Cubo Mágico</a>
+          <a href="./tire.html" class="nav-tab active">🛞 Pneu 3D</a>
+          <a href="./animatic.html" class="nav-tab">🎬 Animatic Vídeo</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="badge-status">
+            <span class="pulse-dot"></span> Orbit 360°
+          </div>
+          <button id="btn-compare" class="btn-primary">
+            📷 Comparar com Foto
+          </button>
+        </div>
+      </header>
+
+      <!-- Painel de Controles Flutuante Direita -->
+      <aside class="control-panel glass-card">
+        <h3 class="panel-title">Controles do Pneu</h3>
+
+        <div class="control-group embedded-only">
+          <button id="btn-panel-compare" type="button" class="btn-primary" style="width: 100%;">
+            📷 Comparar com Foto
+          </button>
+        </div>
+
+        <!-- Cores da Roda de Liga Leve -->
+        <div class="control-group">
+          <label>Cor da Roda (Warrior Forged)</label>
+          <div class="color-picker-grid">
+            <button class="color-btn active" data-color="0x18191c" style="background: #18191c;" title="Preto Acetinado (Satin Black)"></button>
+            <button class="color-btn" data-color="0x34373d" style="background: #34373d;" title="Cinza Grafite"></button>
+            <button class="color-btn" data-color="0xdedede" style="background: #dedede;" title="Cromado Polido"></button>
+            <button class="color-btn" data-color="0xd4af37" style="background: #d4af37;" title="Ouro Esportivo"></button>
+            <button class="color-btn" data-color="0xd90928" style="background: #d90928;" title="Vermelho Anodizado"></button>
+            <button class="color-btn" data-color="0x00f0ff" style="background: #00f0ff;" title="Ciano Neon"></button>
+          </div>
+        </div>
+
+        <!-- Alternadores de Rotação -->
+        <div class="control-group">
+          <label>Animações & Rotação</label>
+          <div class="toggle-grid">
+            <button id="btn-toggle-spin" class="toggle-btn">
+              ⚡ Girar Pneu: <span>OFF</span>
+            </button>
+            <button id="btn-auto-rotate" class="toggle-btn active">
+              🔄 Rotação Câmera 360°: <span>ON</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Detalhes Procedurais</label>
+          <p class="shortcut-tip">
+            • Banda A/T com <b>garras 3D</b> laterais.<br/>
+            • Lateral gravada: <b>ROAD WARRIOR A/T</b>.<br/>
+            • Roda côncava <b>WARRIOR FORGED</b>.
+          </p>
+        </div>
+      </aside>
+
+      <!-- Gaveta de Comparação Lado a Lado -->
+      <div id="comparison-drawer" class="comparison-drawer hidden">
+        <div class="drawer-header">
+          <h2>Comparação: Referência 2D vs Render 3D Procedural</h2>
+          <button id="btn-close-drawer" class="btn-close">&times;</button>
+        </div>
+        <div class="drawer-body">
+          <div class="ref-card">
+            <h3>Imagem de Referência</h3>
+            <img src="./tire-reference.png" alt="Pneu Road Warrior A/T Referência" class="ref-image" />
+          </div>
+          <div class="ref-info">
+            <h3>Fidelidade do Modelo Pneu Off-Road 3D</h3>
+            <ul>
+              <li>✅ <b>Banda A/T Off-Road</b>: Garras 3D proeminentes nos ombros e sulcos profundos.</li>
+              <li>✅ <b>Gravação Lateral</b>: Inscrição <i>ROAD WARRIOR A/T</i> e especificações no flanco.</li>
+              <li>✅ <b>Roda Concava "Warrior Forged"</b>: Raios duplos curvados com tampa central customizada.</li>
+              <li>✅ <b>Materiais PBR</b>: Borracha off-road texturizada e liga preta acetinada.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/tireMain.ts"></script>
+  </body>
+</html>

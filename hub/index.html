@@ -9,22 +9,38 @@
   <body>
     <div class="hub-shell">
       <header class="hub-header">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true">3D</span>
-          <div class="brand-text">
-            <h1 class="brand-title">Studio Hub</h1>
-            <p class="brand-subtitle" id="active-description">Carregando projetos...</p>
-          </div>
-        </div>
+        <button
+          id="prev-project-btn"
+          class="nav-arrow-btn"
+          type="button"
+          title="Projeto anterior"
+          aria-label="Projeto anterior"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M10 3.2L5.2 8L10 12.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
 
-        <div class="tablist-wrap">
+        <nav class="tablist-wrap" aria-label="Projetos 3D">
           <div
             id="project-tablist"
             class="tablist"
             focusgroup="tablist nomemory"
             aria-label="Modelos 3D disponíveis"
           ></div>
-        </div>
+        </nav>
+
+        <button
+          id="next-project-btn"
+          class="nav-arrow-btn"
+          type="button"
+          title="Próximo projeto"
+          aria-label="Próximo projeto"
+        >
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M6 3.2L10.8 8L6 12.8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
 
         <div class="hub-actions">
           <button
@@ -35,7 +51,6 @@
             aria-label="Recarregar visualizador atual"
           >
             <span class="btn-icon" aria-hidden="true">↻</span>
-            <span class="btn-label">Recarregar</span>
           </button>
           <a
             id="open-external-link"
@@ -46,7 +61,6 @@
             title="Abrir projeto isolado em nova aba"
             aria-label="Abrir projeto isolado em nova aba"
           >
-            <span class="btn-label">Abrir</span>
             <span class="btn-icon" aria-hidden="true">↗</span>
           </a>
         </div>

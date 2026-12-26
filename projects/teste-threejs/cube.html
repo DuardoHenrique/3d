@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>img2threejs - Cubo Mágico 3D Interativo</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Canvas 3D Three.js -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div class="hud-container">
+      <!-- Header Bar -->
+      <header class="hud-header">
+        <div class="brand">
+          <div class="logo-icon">🧊</div>
+          <div class="brand-text">
+            <h1>img2threejs <span>Cubo Mágico</span></h1>
+            <p>Modelo 3D Interativo e Procedural</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Navegação de modelos 3D">
+          <div class="nav-dropdown">
+            <button
+              id="supercar-menu-trigger"
+              type="button"
+              class="nav-tab nav-dropdown-trigger"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              commandfor="supercar-version-menu"
+              command="toggle-popover"
+            >
+              🏎️ Supercarro <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="supercar-version-menu" popover="auto" class="nav-dropdown-popover">
+              <div
+                focusgroup="menu nomemory"
+                aria-labelledby="supercar-menu-trigger"
+                class="nav-dropdown-menu"
+              >
+                <a href="./index.html?version=1" class="nav-dropdown-item">
+                  <span class="dropdown-item-label">Versão 1</span>
+                  <span class="version-tag">Original</span>
+                </a>
+                <a href="./index.html?version=2" class="nav-dropdown-item">
+                  <span class="dropdown-item-label">Versão 2</span>
+                  <span class="version-tag version-tag-new">Nova</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="./cube.html" class="nav-tab active">🧊 Cubo Mágico</a>
+          <a href="./tire.html" class="nav-tab">🛞 Pneu 3D</a>
+          <a href="./animatic.html" class="nav-tab">🎬 Animatic Vídeo</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="badge-status">
+            <span class="pulse-dot"></span> 3x3 Interactive
+          </div>
+          <button id="btn-compare" class="btn-primary">
+            📷 Comparar com Foto
+          </button>
+        </div>
+      </header>
+
+      <!-- Painel de Controles Flutuante Direita -->
+      <aside class="control-panel glass-card">
+        <h3 class="panel-title">Ações & Movimentos</h3>
+
+        <div class="control-group embedded-only">
+          <button id="btn-panel-compare" type="button" class="btn-primary" style="width: 100%;">
+            📷 Comparar com Foto
+          </button>
+        </div>
+
+        <!-- Botão Embaralhar Principal -->
+        <div class="control-group">
+          <button id="btn-scramble" class="btn-primary btn-scramble">
+            🔀 EMBARALHAR CUBO
+          </button>
+          <button id="btn-reset" class="btn-secondary" style="margin-top: 8px;">
+            ✨ RESOLVER / RESETAR
+          </button>
+        </div>
+
+        <div class="move-counter-box">
+          <span>Movimentos Efetuados:</span>
+          <strong id="move-counter">0</strong>
+        </div>
+
+        <!-- Rotações Manuais das Laterais -->
+        <div class="control-group">
+          <label>Movimentar Laterais</label>
+
+          <div class="face-control-grid">
+            <div class="face-row">
+              <span class="face-label">⚪ Teto (U):</span>
+              <button class="btn-move" data-axis="y" data-slice="1" data-dir="-1">↻ U</button>
+              <button class="btn-move" data-axis="y" data-slice="1" data-dir="1">↺ U'</button>
+            </div>
+            <div class="face-row">
+              <span class="face-label">🟡 Base (D):</span>
+              <button class="btn-move" data-axis="y" data-slice="-1" data-dir="1">↻ D</button>
+              <button class="btn-move" data-axis="y" data-slice="-1" data-dir="-1">↺ D'</button>
+            </div>
+            <div class="face-row">
+              <span class="face-label">🔵 Frente (F):</span>
+              <button class="btn-move" data-axis="z" data-slice="1" data-dir="-1">↻ F</button>
+              <button class="btn-move" data-axis="z" data-slice="1" data-dir="1">↺ F'</button>
+            </div>
+            <div class="face-row">
+              <span class="face-label">🟢 Trás (B):</span>
+              <button class="btn-move" data-axis="z" data-slice="-1" data-dir="1">↻ B</button>
+              <button class="btn-move" data-axis="z" data-slice="-1" data-dir="-1">↺ B'</button>
+            </div>
+            <div class="face-row">
+              <span class="face-label">🔴 Direita (R):</span>
+              <button class="btn-move" data-axis="x" data-slice="1" data-dir="-1">↻ R</button>
+              <button class="btn-move" data-axis="x" data-slice="1" data-dir="1">↺ R'</button>
+            </div>
+            <div class="face-row">
+              <span class="face-label">🟠 Esquerda (L):</span>
+              <button class="btn-move" data-axis="x" data-slice="-1" data-dir="1">↻ L</button>
+              <button class="btn-move" data-axis="x" data-slice="-1" data-dir="-1">↺ L'</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Dica de Atalhos</label>
+          <p class="shortcut-tip">Pressione as teclas <b>U, D, L, R, F, B</b> no teclado para girar as faturas!</p>
+        </div>
+      </aside>
+
+      <!-- Gaveta de Comparação Lado a Lado -->
+      <div id="comparison-drawer" class="comparison-drawer hidden">
+        <div class="drawer-header">
+          <h2>Comparação: Referência 2D vs Render 3D</h2>
+          <button id="btn-close-drawer" class="btn-close">&times;</button>
+        </div>
+        <div class="drawer-body">
+          <div class="ref-card">
+            <h3>Imagem de Referência</h3>
+            <img src="./cube-reference.png" alt="Cubo Mágico Referência" class="ref-image" />
+          </div>
+          <div class="ref-info">
+            <h3>Fidelidade do Cubo Mágico 3D</h3>
+            <ul>
+              <li>✅ <b>Forma 3x3x3</b>: 27 cubos individuais com bordas arredondadas e vincos pretos.</li>
+              <li>✅ <b>Cores Oficiais</b>: Vermelho, Laranja, Azul, Verde, Amarelo e Branco.</li>
+              <li>✅ <b>Rotações Reais</b>: Animações de rotação de 90° em qualquer fatia.</li>
+              <li>✅ <b>Embaralhar Automático</b>: Algoritmo de mistura de 20 movimentos.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/cubeMain.ts"></script>
+  </body>
+</html>

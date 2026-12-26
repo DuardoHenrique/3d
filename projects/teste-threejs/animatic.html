@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>img2threejs - Animatic & Teste de Vídeo (FFmpeg)</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Canvas 3D Three.js -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- HUD Overlay -->
+    <div class="hud-container">
+      <header class="hud-header">
+        <div class="brand">
+          <div class="logo-icon">🎬</div>
+          <div class="brand-text">
+            <h1>img2threejs <span>Animatic Lab</span></h1>
+            <p id="scene-subtitle">2:08–2:22 · Rascunho 3D &amp; Exportação FFmpeg</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Navegação de experimentos 3D">
+          <div class="nav-dropdown">
+            <button
+              id="supercar-menu-trigger"
+              type="button"
+              class="nav-tab nav-dropdown-trigger"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              commandfor="supercar-version-menu"
+              command="toggle-popover"
+            >
+              🏎️ Supercarro <span class="nav-caret" aria-hidden="true">▾</span>
+            </button>
+            <div id="supercar-version-menu" popover="auto" class="nav-dropdown-popover">
+              <div
+                focusgroup="menu nomemory"
+                aria-labelledby="supercar-menu-trigger"
+                class="nav-dropdown-menu"
+              >
+                <a href="./index.html?version=1" class="nav-dropdown-item">
+                  <span class="dropdown-item-label">Versão 1</span>
+                  <span class="version-tag">Original</span>
+                </a>
+                <a href="./index.html?version=2" class="nav-dropdown-item">
+                  <span class="dropdown-item-label">Versão 2</span>
+                  <span class="version-tag version-tag-new">Nova</span>
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="./cube.html" class="nav-tab">🧊 Cubo Mágico</a>
+          <a href="./tire.html" class="nav-tab">🛞 Pneu 3D</a>
+          <a href="./animatic.html" class="nav-tab active">🎬 Animatic Vídeo</a>
+        </nav>
+
+        <div class="header-actions">
+          <div class="badge-status">
+            <span class="pulse-dot"></span>
+            <span id="frame-badge">Quadro 0001 / 0240 · 24 fps</span>
+          </div>
+          <button id="btn-estilo-modal" type="button" class="btn-primary">
+            📄 estilo.md &amp; FFmpeg
+          </button>
+        </div>
+      </header>
+
+      <!-- Área Central Flexível (evita sobreposição com header e timeline) -->
+      <div class="hud-main-area">
+        <!-- Overlay Opcional de Régua de Calibragem (3:17 do vídeo) -->
+        <div id="ruler-overlay" class="ruler-overlay hidden" aria-hidden="true">
+          <div class="ruler-scale">
+            <div class="ruler-mark ruler-130"><span>130% (+30%)</span></div>
+            <div class="ruler-mark ruler-100"><span>100% Base</span></div>
+            <div class="ruler-mark ruler-50"><span>50%</span></div>
+          </div>
+          <div class="ruler-reticle"></div>
+        </div>
+
+        <!-- Painel Lateral de Controle das Cenas -->
+        <aside class="control-panel glass-card" aria-label="Controles do Animatic">
+        <h2 class="panel-title">Cenas do Vídeo (2:08 – 3:31)</h2>
+
+        <div class="control-group embedded-only">
+          <button id="btn-panel-estilo-modal" type="button" class="btn-primary" style="width: 100%;">
+            📄 estilo.md &amp; FFmpeg
+          </button>
+        </div>
+
+        <div class="control-group">
+          <label>Selecionar Teste 3D</label>
+          <div class="preset-buttons">
+            <button type="button" class="preset-btn active" data-scene="mamute">
+              🦣 01 · Mamute &amp; Inseto (2:08)
+            </button>
+            <button type="button" class="preset-btn" data-scene="containment">
+              🦍 02 · Contenção &amp; Régua (3:12)
+            </button>
+            <button type="button" class="preset-btn" data-scene="jaws">
+              🦷 03 · Mandíbulas &amp; Destroços (2:25)
+            </button>
+            <button type="button" class="preset-btn" data-scene="corridor">
+              🏛️ 04 · Corredor Clay (3:31)
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Câmera &amp; Régua</label>
+          <div class="toggle-grid">
+            <button id="btn-camera-mode" type="button" class="toggle-btn active">
+              🎥 Câmera do Roteiro: <span>ON</span>
+            </button>
+            <button id="btn-ruler" type="button" class="toggle-btn">
+              📏 Régua 100% / 130%: <span>OFF</span>
+            </button>
+            <button id="btn-estilo-light" type="button" class="toggle-btn active">
+              💡 Contraste estilo.md (+24%): <span>ON</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <div class="slider-header">
+            <label for="scale-slider">Escala do Personagem</label>
+            <span id="scale-value" class="slider-value">100%</span>
+          </div>
+          <input
+            type="range"
+            id="scale-slider"
+            class="brand-slider"
+            min="70"
+            max="150"
+            step="5"
+            value="100"
+            aria-valuetext="100 por cento"
+          />
+          <div class="scale-quick-row">
+            <button type="button" class="btn-move" data-scale="100">100% Base</button>
+            <button type="button" class="btn-move" data-scale="130">130% (+30%)</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label>Exportar Vídeo (quadros/%04d.jpg)</label>
+          <div class="toggle-grid">
+            <button id="btn-export-mp4" type="button" class="btn-primary btn-scramble">
+              🎬 Gerar primeiro-teste.mp4 (FFmpeg)
+            </button>
+            <button id="btn-export-webm" type="button" class="btn-secondary">
+              📹 Gravar WebM no Navegador
+            </button>
+          </div>
+          <p id="export-status" class="shortcut-tip" style="margin-top: 8px;">
+            Exporta os 240 quadros (24 fps) e gera o MP4 via FFmpeg local.
+          </p>
+        </div>
+        </aside>
+      </div>
+
+      <!-- Barra Inferior de Timeline Player (estilo player 10s do vídeo) -->
+      <section class="timeline-bar glass-card" aria-label="Linha do tempo da animação">
+        <div class="timeline-controls">
+          <button id="btn-play-pause" type="button" class="btn-move timeline-play-btn" aria-label="Pausar ou reproduzir">
+            ⏸ Pausar
+          </button>
+          <button id="btn-restart" type="button" class="btn-move" aria-label="Reiniciar do quadro 1">
+            ⏮ 0s
+          </button>
+          <span id="time-readout" class="time-readout">00.00s / 10.00s</span>
+        </div>
+
+        <div class="timeline-scrubber-wrap">
+          <label for="timeline-slider" class="sr-only">Linha do tempo da animação em segundos</label>
+          <input
+            type="range"
+            id="timeline-slider"
+            class="brand-slider"
+            min="0"
+            max="10"
+            step="0.0416667"
+            value="0"
+            aria-valuetext="0.00 segundos"
+          />
+        </div>
+      </section>
+    </div>
+
+    <!-- Modal Nativo <dialog> para estilo.md, comando FFmpeg e preview do MP4 -->
+    <dialog id="estilo-dialog" class="native-dialog" closedby="any">
+      <div class="drawer-header">
+        <h2>estilo.md &amp; Pipeline FFmpeg (2:08 – 3:26)</h2>
+        <form method="dialog">
+          <button type="submit" class="btn-close" aria-label="Fechar janela">&times;</button>
+        </form>
+      </div>
+
+      <div class="dialog-grid">
+        <section class="dialog-card">
+          <h3>Métricas Numéricas (estilo.md)</h3>
+          <ul class="metric-list">
+            <li><strong>Cor:</strong> 92% contraste laranja / azul-petróleo</li>
+            <li><strong>Luz:</strong> 24% mais clara de um lado do rosto</li>
+            <li><strong>Câmera:</strong> ~5% da tela por segundo (push-in suave)</li>
+            <li><strong>Escala:</strong> Calibragem numérica exata (ex: +30% = 130%)</li>
+            <li><strong>Cadência:</strong> 24 fps · 240 quadros (10 segundos)</li>
+          </ul>
+
+          <h3 style="margin-top: 14px;">Comando FFmpeg (2:08)</h3>
+          <pre class="code-box" tabindex="0"><code>ffmpeg -framerate 24 -i quadros/%04d.jpg primeiro-teste.mp4</code></pre>
+        </section>
+
+        <section class="dialog-card">
+          <h3>Preview MP4 Gerado</h3>
+          <div id="mp4-preview-empty" class="preview-placeholder">
+            Clique em <b>"Gerar primeiro-teste.mp4 (FFmpeg)"</b> no painel direito para renderizar os quadros e visualizar o vídeo aqui.
+          </div>
+          <video id="mp4-preview-video" class="mp4-video hidden" controls width="480" height="270"></video>
+          <a id="mp4-download-link" class="btn-primary hidden" href="#" download="primeiro-teste.mp4" style="display: inline-block; margin-top: 10px; text-decoration: none;">
+            ⬇️ Baixar primeiro-teste.mp4
+          </a>
+        </section>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/animaticMain.ts"></script>
+  </body>
+</html>
